@@ -1,0 +1,18 @@
+flowchart LR
+  P[/"Private profile<br/>(home, companions,<br/>appointments)"/]:::priv --> S1
+  subgraph Claude["Claude does"]
+    S1["1 Plan<br/>transport, showtimes,<br/>travel times + links"]
+    S3["3 Lock in<br/>rebuild around<br/>real bookings"]
+    S4["4 Cost<br/>PAID / EST per item,<br/>total, per person"]
+    S5["5 Save<br/>table in Apple Notes<br/>or Notion"]
+    S6["6 Share<br/>short time-first version"]
+  end
+  subgraph You["You decide"]
+    C1{{"Pick options"}}
+    S2["2 Book & pay"]
+    C2{{"Approve send"}}
+  end
+  S1 --> C1 --> S2 --> S3 --> S4 --> S5 --> S6 --> C2 --> G(["Family group chat"])
+  classDef priv fill:#fff4d6,stroke:#c99a00,color:#333
+  style You fill:#eef7ee,stroke:#5a9a5a
+  style Claude fill:#eef2fb,stroke:#5a72b0

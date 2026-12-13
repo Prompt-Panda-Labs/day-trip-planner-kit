@@ -1,0 +1,3 @@
+pyyaml>=6
+# optional, only to re-render the mock-up screenshots:
+# playwright>=1.40

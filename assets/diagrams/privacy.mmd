@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph Local["Your machine only (git-ignored)"]
+    PR["profile/trip-profile.yaml<br/>home, family, clinic, phone"]
+    PT[".private-terms.txt<br/>words never to publish"]
+    TR["trips/<br/>real trips + outputs"]
+  end
+  subgraph Chat["Your Claude chat"]
+    BK["Booking screenshots,<br/>receipts, real plan"]
+  end
+  subgraph Repo["Shared repo"]
+    EX["Fictional example,<br/>templates, docs, scripts"]
+  end
+  PR -- paste at start --> Chat
+  PR & PT --> CHK{"privacy_check.py<br/>--history"}
+  EX --> CHK
+  CHK -- clean --> PUSH(["git push"])
+  CHK -- match found --> STOP(["Blocked: fix first"])
+  style Local fill:#fff4d6,stroke:#c99a00
+  style Repo fill:#eef7ee,stroke:#5a9a5a
+  style Chat fill:#eef2fb,stroke:#5a72b0

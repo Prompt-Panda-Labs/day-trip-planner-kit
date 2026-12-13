@@ -1,0 +1,46 @@
+# Your private trip profile.
+#
+# 1. Copy this file to profile/trip-profile.yaml  (that path is git-ignored)
+# 2. Fill in your real details there, never here.
+# 3. Paste it into the chat at the start of a planning session, or keep it in
+#    your assistant's memory/project knowledge so you don't retype it.
+#
+# scripts/privacy_check.py treats every value in your real profile as private
+# and blocks a commit that contains any of them.
+
+me:
+  name: Your first name
+  home_area: Your estate or nearest landmark        # e.g. "near X market"
+  nearest_mrt: Your nearest MRT station and exit
+
+companions:                                          # who travels with you
+  - who: Parents
+    pickup_area: Their estate or landmark            # where they join / get dropped off
+    needs: Gentle pace, seats on the coach
+
+group:
+  travellers: 3
+  chat_app: WhatsApp
+  chat_name: Name of your family group chat
+
+preferences:
+  earliest_departure: "8:00am"                       # don't book anything before this
+  back_by: "7:30pm"                                  # target time back across the border
+  minimise: taxi fares                               # what to economise on
+  food: Proper mains, not just snacks
+  home_currency: SGD
+
+fixed_appointments:                                  # anything the day is built around
+  - what: Appointment type (dentist, optometrist...)
+    where: Clinic name and area
+    time: "4:00pm"
+    phone: Clinic phone number
+
+wishlist:                                            # nice-to-haves to fit in
+  - Movie in IMAX (title)
+  - Lunch at a named restaurant
+
+tools:
+  booking_sites: [Easybook]                          # where you buy coach tickets
+  notes_app: Apple Notes (iCloud)
+  backup_notes: Notion

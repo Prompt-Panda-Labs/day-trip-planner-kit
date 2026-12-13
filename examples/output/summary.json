@@ -1,0 +1,20 @@
+{
+  "currency": "SGD",
+  "people": 3,
+  "paid": 75.0,
+  "excluded": [
+    "Eye check-up at Sunrise Eye Clinic: Clinic fee not included"
+  ],
+  "est": [
+    97.0,
+    141.0
+  ],
+  "total": [
+    172.0,
+    216.0
+  ],
+  "per_person": [
+    57.33,
+    72.0
+  ]
+}

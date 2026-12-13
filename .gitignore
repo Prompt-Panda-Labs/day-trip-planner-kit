@@ -1,0 +1,10 @@
+# Personal data never leaves your machine
+profile/trip-profile.yaml
+trips/*
+!trips/.gitkeep
+.private-terms.txt
+
+# Local clutter
+__pycache__/
+.DS_Store
+node_modules/

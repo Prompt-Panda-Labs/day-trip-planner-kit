@@ -1,0 +1,81 @@
+# FICTIONAL EXAMPLE. Every person, place, operator and price here is made up.
+# Copy this file to trips/<your-trip>.yaml (trips/ is git-ignored) and edit.
+
+trip:
+  title: Day trip to Harbour City
+  date: Sat 16 Jan 2027
+  travellers: 3
+  currency: SGD                 # home currency for all totals
+  fx:
+    MYR: 3.2                    # 3.2 MYR = 1 SGD (check the rate before you go)
+  share_title: Harbour City trip, Sat 16 Jan
+  share_note: bring passports!
+
+# Each stop: time, item, cost, and optionally `share` (short label for the
+# family version, or `false` to hide that row from it).
+# cost can be:
+#   0                      free
+#   {paid: 29}             already paid, in home currency
+#   {est: [7, 10]}         estimate range, home currency
+#   {est_MYR: [120, 165]}  estimate range in another currency (uses trip.fx)
+#   {note: "..."}          not costed (shown as text, listed as excluded)
+stops:
+  - time: "8:20am"
+    item: Leave home, walk to Riverside MRT Exit C
+    share: Leave home
+    cost: 0
+  - time: "8:45am"
+    item: Be at the coach stop
+    share: Be at Riverside MRT Exit C
+    cost: 0
+  - time: "9:00am"
+    item: BorderLine Express coach, Riverside MRT to Harbour City checkpoint (3 pax)
+    share: Coach to Harbour City
+    cost: {paid: 27}
+  - time: "~10:30am"
+    item: Clear immigration at the checkpoint
+    share: Arrive, clear immigration
+    cost: 0
+  - time: "~11:00am"
+    item: Ride-hail, checkpoint to Lakeview Mall
+    share: Car to Lakeview Mall
+    cost: {est_MYR: [20, 30]}
+  - time: "11:30am"
+    item: Movie at Lakeview Mall (3 tickets)
+    share: Movie
+    cost: {paid: 33}
+  - time: "~2:15pm"
+    item: Lunch at Golden Bowl, Lakeview Mall L2
+    share: Lunch at Golden Bowl
+    cost: {est_MYR: [110, 150]}
+  - time: "~3:15pm"
+    item: Ride-hail to Sunrise Eye Clinic
+    share: Car to the eye clinic
+    cost: {est_MYR: [18, 26]}
+  - time: "3:45pm"
+    item: Eye check-up at Sunrise Eye Clinic
+    share: Eye check-up
+    cost: {note: "Clinic fee not included"}
+  - time: "~5:00pm"
+    item: Ride-hail to Harbour Square (next to the checkpoint)
+    share: Car to Harbour Square
+    cost: {est_MYR: [15, 22]}
+  - time: "~5:15pm"
+    item: Dinner at Harbour Square food court
+    share: Dinner
+    cost: {est_MYR: [90, 140]}
+  - time: "~6:40pm"
+    item: Walk to the coach bay (confirm the bay number on your ticket)
+    share: Walk to the coach stop
+    cost: 0
+  - time: "7:00pm"
+    item: BorderLine Express coach back to Riverside MRT (3 pax)
+    share: Coach home
+    cost: {paid: 15}
+  - time: "~8:45pm"
+    item: Ride-hail home, two drop-offs
+    share: Car home
+    cost: {est: [18, 26]}
+  - time: "~9:15pm"
+    item: Home
+    cost: 0
