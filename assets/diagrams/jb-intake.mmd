@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph R1["Round 1: shape of the trip"]
+    direction LR
+    Q1["Dates<br/>day trip or stayover?"] --> Q2["Main reason<br/>groceries · shopping · food<br/>appointment · attractions · chill"] --> Q3["Who's going?<br/>friends / family<br/>kids? elderly?"] --> Q4["Pace<br/>chill · balanced · fast"]
+  end
+  subgraph R2["Round 2: getting there"]
+    direction LR
+    Q5["Mode<br/>drive · bus · KTM<br/>coach · taxi"] --> Q6["Start point<br/>+ stops on the way"] --> Q7["Set-off time<br/>back-in-SG time"] --> Q8["Budget"]
+  end
+  subgraph R3["Round 3: only if relevant"]
+    direction LR
+    Q9["VEP ready?"] ~~~ Q10["Hotel?"] ~~~ Q11["Halal / veg?"] ~~~ Q12["Stroller /<br/>wheelchair?"] ~~~ Q13["Appointment<br/>time?"]
+  end
+  R1 --> R2 --> R3 --> P{{"Playback summary<br/>you confirm or correct"}}
+  P -->|"yes"| S["Live research<br/>timetables · hours · prices"] --> O[/"Itinerary table<br/>Time · Activity · Description · Price · Links"/]
+  style R1 fill:#eef2fb,stroke:#5a72b0
+  style R2 fill:#eef7ee,stroke:#5a9a5a
+  style R3 fill:#fff4d6,stroke:#c99a00

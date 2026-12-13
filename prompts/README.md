@@ -15,3 +15,6 @@ pay and send.
 | 4 | [04-cost.md](04-cost.md) | Puts a cost beside every item and totals the trip | Give the amounts you paid |
 | 5 | [05-save.md](05-save.md) | Writes the itinerary into your notes app as a table | Glance at the note |
 | 6 | [06-share.md](06-share.md) | Makes a short, time-first version and sends it to your group | Approve the send |
+
+**Planning a trip to Johor Bahru?** Use [jb/start-here.md](jb/start-here.md) instead:
+one prompt that makes Claude interview you, then plan with live timetables.

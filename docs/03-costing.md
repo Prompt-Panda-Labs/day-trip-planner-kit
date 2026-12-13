@@ -41,6 +41,21 @@ cost: {est_MYR: [120, 165]}  # estimate in another currency (needs trip.fx.MYR)
 cost: {note: "Fee not included"}
 ```
 
+Add `pp: true` to enter a cost per person; it is multiplied by the number of
+travellers for the totals (e.g. `cost: {est: [1.3, 2.5], pp: true}` for a bus fare).
+
+For the richer JB-style table, give each stop a `desc` and `links`; the builder then
+outputs **Time · Activity · Description · Est. price · Links**:
+
+```yaml
+- time: "12:00pm"
+  activity: Bak kut teh lunch by KSL
+  desc: The food street around KSL City; claypot bak kut teh with add-ons.
+  cost: {est_MYR: [20, 30], pp: true}
+  links:
+    - {Map: "https://www.google.com/maps/search/?api=1&query=KSL+City+Mall+Johor+Bahru"}
+```
+
 and on each stop, for the family version:
 
 ```yaml

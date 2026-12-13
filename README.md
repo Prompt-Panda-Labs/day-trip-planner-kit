@@ -10,6 +10,24 @@ out: all examples use a **fictional** trip to "Harbour City".
 
 ![Workflow overview](assets/diagrams/workflow.png)
 
+## New: the Singapore → Johor Bahru edition
+
+A guided planner for short trips to JB. Claude **interviews you first**: dates,
+the reason you're going (groceries, shopping, food, an appointment, attractions or just a
+day out), who's coming (kids? elderly?), the pace you want, how you'll cross (drive,
+bus, KTM, coach, taxi), your start point, times and budget. Then it researches live
+timetables and gives you a table of **Time · Activity · Description · Price · Links**.
+
+| Start here | |
+|---|---|
+| Guide | [docs/jb/](docs/jb/README.md): interview, transport, areas (city centre, Larkin, Southkey, KSL, Toppen, Mount Austin, Skudai, Legoland, JPO), sample itineraries |
+| Prompt | [prompts/jb/start-here.md](prompts/jb/start-here.md) |
+| Skill | [skill/jb-day-trip-planner/SKILL.md](skill/jb-day-trip-planner/SKILL.md) |
+
+| The interview | The result |
+|---|---|
+| ![Interview](assets/screenshots/jb-intake.png) | ![Itinerary](assets/screenshots/jb-itinerary.png) |
+
 ## What you get at the end
 
 | Costed itinerary, in your notes | Family version, in your group chat |
@@ -68,6 +86,10 @@ examples/output/                what the builder produces from it
 scripts/build_itinerary.py      YAML → costed table, family table, chat text, Notes rows
 scripts/privacy_check.py        blocks commits containing your personal details
 skill/day-trip-planner/SKILL.md the whole workflow as a Claude skill
+skill/jb-day-trip-planner/      the Singapore → JB planner skill (interview first)
+docs/jb/                        JB edition: interview, transport, areas, samples
+prompts/jb/start-here.md        copy-paste prompt for a JB trip
+examples/jb/                    three JB sample trips + generated itineraries
 assets/                         diagrams (.mmd sources + .png) and mock-ups (make_mockups.py)
 .githooks/pre-push              runs the privacy check before every push
 trips/                          your real trips (git-ignored)

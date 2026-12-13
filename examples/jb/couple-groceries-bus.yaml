@@ -1,0 +1,69 @@
+# SAMPLE (fictional couple). Places are real; prices are planning estimates (Dec 2026).
+trip:
+  title: "JB groceries and food run: Larkin and KSL (balanced, bus)"
+  date: Sun 24 Jan 2027
+  travellers: 2
+  currency: SGD
+  fx: {MYR: 3.2}
+  share_title: JB groceries run, Sun 24 Jan
+  share_note: bring passports and a foldable trolley
+  notes:
+    - "Larkin market is cash only: bring some ringgit."
+    - "Check Singapore's rules before bringing back meat, alcohol or tobacco."
+    - "Groceries are not included in the total."
+stops:
+  - time: "7:30am"
+    activity: Bus 170 from Queen Street Terminal (Bugis)
+    desc: Ends at Larkin Sentral, so no transfer in JB. Get off and re-board at both checkpoints.
+    share: Bus 170 from Queen Street
+    cost: {est: [1.3, 2.5], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Queen+Street+Bus+Terminal+Singapore"}
+      - {SBS Transit: "https://www.sbstransit.com.sg/"}
+  - time: "~9:00am"
+    activity: Breakfast at Larkin Sentral hawker centre
+    desc: Cheap local breakfast in the market building.
+    share: Breakfast at Larkin
+    cost: {est_MYR: [10, 20], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Larkin+Sentral"}
+  - time: "~9:45am"
+    activity: Larkin wet and dry market
+    desc: Fresh produce, dried goods, spices. Go before noon.
+    share: Larkin market
+    cost: {note: "Groceries not included"}
+    links:
+      - {Larkin Sentral: "https://www.larkinsentral.my/"}
+  - time: "~11:15am"
+    activity: Grab to KSL City
+    desc: About 10-15 min.
+    share: Grab to KSL City
+    cost: {est_MYR: [10, 15]}
+  - time: "~11:30am"
+    activity: Shopping and lunch at KSL City
+    desc: Budget fashion, pharmacies and household shops; lunch in the food court or the food street outside.
+    share: KSL City, lunch
+    cost: {est_MYR: [25, 45], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=KSL+City+Mall+Johor+Bahru"}
+  - time: "~2:30pm"
+    activity: Grab to The Mall, Mid Valley Southkey
+    desc: About 10 min. Optional if you still have energy.
+    share: Mid Valley Southkey
+    cost: {est_MYR: [8, 14]}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=The+Mall+Mid+Valley+Southkey"}
+  - time: "~4:00pm"
+    activity: Bus J15 or Grab to JB Sentral / CIQ
+    desc: Leave before 4:30pm on a Sunday; the evening return queue builds fast.
+    share: Head to the checkpoint
+    cost: {est_MYR: [2, 12]}
+  - time: "~4:30pm"
+    activity: Bus back to Singapore
+    desc: Any of 170X/160/170/950 to Kranji or Woodlands, or CW2 to Queen Street.
+    share: Bus home
+    cost: {est_MYR: [2, 5], pp: true}
+  - time: "~6:00-6:30pm"
+    activity: Back in Singapore
+    share: Home
+    cost: 0

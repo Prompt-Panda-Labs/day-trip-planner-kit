@@ -1,0 +1,21 @@
+{
+  "currency": "SGD",
+  "people": 4,
+  "paid": 0.0,
+  "excluded": [
+    "Skyscape glass sky bridge: Ticket: check price",
+    "KSL City Mall: Shopping/massage optional, not included"
+  ],
+  "est": [
+    162.2,
+    271.0
+  ],
+  "total": [
+    162.2,
+    271.0
+  ],
+  "per_person": [
+    40.55,
+    67.75
+  ]
+}

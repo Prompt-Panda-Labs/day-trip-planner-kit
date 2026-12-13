@@ -1,0 +1,104 @@
+# SAMPLE (fictional friends). Places are real; prices are planning estimates (Dec 2026).
+trip:
+  title: "JB with friends: city, KSL, Skudai, Mount Austin (fast-paced, bus)"
+  date: Sat 23 Jan 2027
+  travellers: 4
+  currency: SGD
+  fx: {MYR: 3.2}
+  share_title: JB day with the gang, Sat 23 Jan
+  share_note: passport, EZ-Link/bank card, Grab app
+  notes:
+    - "Bus 170X/160/170/950 are inter-transferable at the checkpoints; tap the same card throughout."
+    - "Grab costs are for the group (one car of 4)."
+    - "Skyscape tickets: check Klook or the counter on the day."
+stops:
+  - time: "8:00am"
+    activity: Bus 170X from Kranji MRT
+    desc: Meet at the 170X stop at Kranji MRT. Get off at Woodlands Checkpoint, clear immigration, re-board, ride to JB CIQ.
+    share: Meet at Kranji MRT, bus 170X
+    cost: {est: [1.3, 2.5], pp: true}
+    links:
+      - {SBS Transit: "https://www.sbstransit.com.sg/"}
+      - {LTA bus list: "https://www.lta.gov.sg/content/dam/ltagov/getting_around/pdf/Cross-border_Bus_Services.pdf"}
+  - time: "~9:00am"
+    activity: Breakfast near Jalan Tan Hiok Nee
+    desc: Walk 10-15 min from CIQ. Kopi and toast at a heritage kopitiam.
+    share: Breakfast, Tan Hiok Nee
+    cost: {est_MYR: [10, 15], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Jalan+Tan+Hiok+Nee+Johor+Bahru"}
+  - time: "~10:00am"
+    activity: Johor Ancient Temple and heritage walk
+    desc: 19th-century temple on Jalan Trus, about 400 m away. Free.
+    share: Heritage walk
+    cost: 0
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Johor+Ancient+Temple+Johor+Bahru"}
+  - time: "~10:45am"
+    activity: Skyscape glass sky bridge
+    desc: City views from the glass floor; 45 min is enough.
+    share: Skyscape
+    cost: {note: "Ticket: check price"}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Skyscape+Johor+Bahru"}
+  - time: "~11:45am"
+    activity: Grab to KSL City
+    desc: About 10-15 min.
+    share: Grab to KSL
+    cost: {est_MYR: [10, 18]}
+    links:
+      - {Directions: "https://www.google.com/maps/dir/?api=1&origin=Skyscape+Johor+Bahru&destination=KSL+City+Mall&travelmode=driving"}
+  - time: "12:00pm"
+    activity: Bak kut teh lunch by KSL
+    desc: The food street around KSL City; claypot bak kut teh with add-ons.
+    share: Bak kut teh lunch
+    cost: {est_MYR: [20, 30], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Soon+Soon+Heng+Bak+Kut+Teh+Taman+Abad"}
+  - time: "~1:15pm"
+    activity: KSL City Mall
+    desc: Quick browse or a foot massage (about RM60-140 an hour, optional).
+    share: KSL City
+    cost: {note: "Shopping/massage optional, not included"}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=KSL+City+Mall+Johor+Bahru"}
+  - time: "~2:30pm"
+    activity: Grab to Paradigm Mall, Skudai
+    desc: About 20 min.
+    share: Grab to Paradigm Mall
+    cost: {est_MYR: [18, 28]}
+  - time: "3:00pm"
+    activity: Escape JB adventure park
+    desc: Ropes, slides and high elements across three levels. Wear covered shoes.
+    share: Escape JB (adventure park)
+    cost: {est_MYR: [40, 60], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Escape+JB+Paradigm+Mall"}
+  - time: "~5:00pm"
+    activity: Grab to Mount Austin
+    desc: About 20-25 min across town.
+    share: Grab to Mount Austin
+    cost: {est_MYR: [20, 30]}
+  - time: "~5:30pm"
+    activity: Cafe hop and dinner in Mount Austin
+    desc: Dessert cafe first, then dinner; many cafes have weekend queues.
+    share: Cafes + dinner, Mount Austin
+    cost: {est_MYR: [40, 70], pp: true}
+    links:
+      - {Map: "https://www.google.com/maps/search/?api=1&query=Taman+Mount+Austin+Johor+Bahru"}
+  - time: "~8:30pm"
+    activity: Grab to JB CIQ
+    desc: About 20 min; leave buffer for the Saturday-night queue.
+    share: Grab to CIQ
+    cost: {est_MYR: [20, 30]}
+  - time: "~9:00pm"
+    activity: Bus back to Kranji MRT
+    desc: Clear JB immigration, board 170X/160/170/950 or CW1; re-board after Singapore immigration.
+    share: Bus home
+    cost: {est_MYR: [2, 5], pp: true}
+    links:
+      - {Causeway Link: "https://www.causewaylink.com.my/"}
+  - time: "~10:00-10:30pm"
+    activity: Back in Singapore
+    share: Home
+    cost: 0

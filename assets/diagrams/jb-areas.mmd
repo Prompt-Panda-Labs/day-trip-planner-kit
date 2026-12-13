@@ -1,0 +1,15 @@
+flowchart LR
+  SG(["Singapore<br/>Woodlands"]) == "Causeway" ==> CIQ["JB CIQ<br/>City centre · City Square<br/>Komtar JBCC · Tan Hiok Nee"]
+  SGT(["Singapore<br/>Tuas"]) == "Second Link" ==> IP["Iskandar Puteri<br/>LEGOLAND"]
+  CIQ -- "~10-15 min" --> LK["Larkin<br/>bus hub · wet market"]
+  CIQ -- "~10 min" --> SK["Southkey<br/>Mid Valley Southkey"]
+  CIQ -- "~10-15 min" --> KSL["Taman Abad<br/>KSL City · food street"]
+  CIQ -- "~20 min" --> TB["Tebrau<br/>Toppen · IKEA · AEON"]
+  CIQ -- "~20 min" --> MA["Mount Austin<br/>cafes · dining"]
+  CIQ -- "~20 min" --> SD["Skudai<br/>Paradigm · Sutera"]
+  CIQ -- "~30 min" --> IP
+  CIQ -- "~40 min" --> JPO["Kulai<br/>Johor Premium Outlets"]
+  TB -. "~10 min" .- MA
+  SD -. "~20 min" .- IP
+  classDef sg fill:#ffe9e9,stroke:#c05a5a
+  class SG,SGT sg

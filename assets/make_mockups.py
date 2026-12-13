@@ -89,6 +89,72 @@ def term_page(title: str, lines: str) -> str:
 <pre>{lines}</pre></div></body></html>"""
 
 
+INTAKE_CSS = """
+body{margin:0;background:#f5f4ef;font:14px -apple-system,'Helvetica Neue',Arial,sans-serif;color:#222}
+.win{width:640px;background:#fff;border:1px solid #ddd;border-radius:14px;overflow:hidden}
+.top{padding:14px 18px;border-bottom:1px solid #eee;font-weight:600}
+.msg{padding:14px 18px;line-height:1.5;color:#333}
+.q{margin:0 18px 14px;border:1px solid #e6e3da;border-radius:10px;padding:12px 14px}
+.qh{font-weight:600;margin-bottom:8px}.chip{display:inline-block;border:1px solid #cfcabb;border-radius:16px;padding:5px 11px;margin:3px 4px 3px 0;font-size:13px}
+.chip.on{background:#d97757;border-color:#d97757;color:#fff}.tag{font-size:11px;color:#8a8577;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.mock{color:#999;font-size:10px;text-align:right;padding:6px 12px}
+"""
+
+TABLE_CSS = """
+body{margin:0;background:#1e1e1e;font:12px -apple-system,'Helvetica Neue',Arial,sans-serif;color:#e8e8e8}
+.win{width:1180px;border-radius:10px;overflow:hidden;background:#1e1e1e;border:1px solid #3a3a3a}
+.bar{height:34px;background:#2b2b2b;display:flex;align-items:center;padding:0 12px;gap:7px;color:#aaa}
+.dot{width:12px;height:12px;border-radius:50%}.r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+.note{padding:14px 22px 20px}h1{font-size:18px;margin:0 0 4px}.sub{margin:0 0 12px;color:#ccc}
+table{border-collapse:collapse;width:100%}td{border:1px solid #4a4a4a;padding:5px 7px;vertical-align:top}
+tr:first-child td{font-weight:600;background:#262626}tr.total td{font-weight:700;background:#262626}
+.paid{color:#7fd48a}.est{color:#f2c46d}.lnk{color:#6cb6ff;text-decoration:underline}
+"""
+
+
+def intake_page() -> str:
+    def chips(opts, on=()):
+        return "".join(f'<span class="chip{" on" if o in on else ""}">{html.escape(o)}</span>' for o in opts)
+    qs = [
+        ("1 · Dates", "Start and end date? Day trip or staying over?",
+         ["Day trip (morning to night)", "1 night", "2 nights"], ["Day trip (morning to night)"]),
+        ("2 · Main reason (pick any)", "Why are you heading across the Causeway?",
+         ["Groceries", "Mall shopping / outlets", "Food & cafes", "An appointment", "Attractions", "Just a relaxing day"],
+         ["Groceries", "Food & cafes"]),
+        ("3 · Who's going", "Who's coming along? Any young kids or elderly?",
+         ["Solo", "Couple", "Friends", "Family with kids", "Family with elderly"], ["Family with kids", "Family with elderly"]),
+        ("4 · Pace", "What kind of day do you want?",
+         ["Chill & relaxed", "Balanced", "Fast-paced, high adrenaline"], ["Chill & relaxed"]),
+    ]
+    body = "".join(f'<div class="q"><div class="tag">{html.escape(t)}</div><div class="qh">{html.escape(q)}</div>{chips(o, on)}</div>'
+                   for t, q, o, on in qs)
+    return f"""<html><head><style>{INTAKE_CSS}</style></head><body><div class="win">
+<div class="top">Claude · JB trip planner</div>
+<div class="msg">Happy to plan your JB trip. A few quick questions first so I don't assume anything. Round 1 of 3:</div>
+{body}<div class="mock">Mock-up, fictional answers</div></div></body></html>"""
+
+
+def table_page(tsv: str, title: str, sub: str) -> str:
+    rows = [r.split("\t") for r in tsv.strip().splitlines()]
+    out = []
+    for i, r in enumerate(rows):
+        cls = "total" if "TOTAL" in r else ""
+        cells = []
+        for j, c in enumerate(r):
+            if i and j == 3:
+                cells.append(f'<td class="{cost_class(c)}">{html.escape(c)}</td>')
+            elif i and j == 4 and c:
+                n = len(c.split())
+                cells.append(f'<td><span class="lnk">{"Map" if "google.com/maps" in c else "Link"}</span>'
+                             + (f' +{n - 1}' if n > 1 else '') + '</td>')
+            else:
+                cells.append(f"<td>{html.escape(c)}</td>")
+        out.append(f'<tr class="{cls}">{"".join(cells)}</tr>')
+    return f"""<html><head><style>{TABLE_CSS}</style></head><body><div class="win">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp;&nbsp;Notes · mock-up, sample data</div>
+<div class="note"><h1>{html.escape(title)}</h1><p class="sub">{html.escape(sub)}</p><table>{''.join(out)}</table></div></div></body></html>"""
+
+
 def shoot(page, markup: str, name: str) -> None:
     page.set_content(markup)
     page.locator(".win").screenshot(path=str(OUT / name))
@@ -126,6 +192,12 @@ def main() -> None:
         shoot(page, wa_page((EX / "whatsapp.txt").read_text()), "whatsapp.png")
         shoot(page, term_page("Terminal: build_itinerary.py", term_builder), "builder-terminal.png")
         shoot(page, term_page("Terminal: privacy_check.py", term_privacy), "privacy-check.png")
+        shoot(page, intake_page(), "jb-intake.png")
+        jb = ROOT / "examples" / "jb" / "output" / "friends-fast-bus"
+        shoot(page, table_page((jb / "notes-full.tsv").read_text(),
+                               "JB with friends: city, KSL, Skudai, Mount Austin - Sat 23 Jan 2027",
+                               "4 travellers. EST = planning estimate (RM3.2 = S$1). Group total unless marked pp."),
+              "jb-itinerary.png")
         b.close()
 
 

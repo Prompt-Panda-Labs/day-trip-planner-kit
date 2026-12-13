@@ -1,0 +1,20 @@
+{
+  "currency": "SGD",
+  "people": 2,
+  "paid": 0.0,
+  "excluded": [
+    "Larkin wet and dry market: Groceries not included"
+  ],
+  "est": [
+    32.6,
+    62.0
+  ],
+  "total": [
+    32.6,
+    62.0
+  ],
+  "per_person": [
+    16.3,
+    31.0
+  ]
+}

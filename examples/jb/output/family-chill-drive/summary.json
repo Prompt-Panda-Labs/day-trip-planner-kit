@@ -1,0 +1,21 @@
+{
+  "currency": "SGD",
+  "people": 5,
+  "paid": 0.0,
+  "excluded": [
+    "Slow browse at IKEA (and a rest): Purchases not included",
+    "Groceries at AEON Mall Tebrau City: Groceries not included"
+  ],
+  "est": [
+    60.0,
+    102.0
+  ],
+  "total": [
+    60.0,
+    102.0
+  ],
+  "per_person": [
+    12.0,
+    20.4
+  ]
+}
